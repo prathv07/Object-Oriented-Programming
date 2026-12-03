@@ -1,0 +1,9 @@
+# Compiled C++ executables and object files
+*.exe
+*.out
+*.o
+*.obj
+
+# Common build directories
+build/
+bin/
