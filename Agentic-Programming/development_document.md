@@ -194,19 +194,55 @@ The following remain outside the required scope:
 - Update this document with implementation evidence and known limitations.
 - Decide whether a unified `ToolkitApp` menu is required for the final submission.
 
-## 9. Three major development changes
+## 9. Major-change standard and required changes
+
+The project must demonstrate major changes in program design and behavior, not only improved formatting, documentation, or build commands.
+
+A change counts as **major** only when it satisfies all of these conditions:
+
+- It changes runtime behavior or the structure of the C++ program.
+- It affects multiple source files or introduces a meaningful class/module boundary.
+- It is visible in a normal program demonstration.
+- It has a documented validation case or test result.
+- It preserves or clearly improves useful functionality from the original assignment.
+
+At least three major changes must be documented. Each major change should include:
+
+1. The original limitation.
+2. The new design or behavior.
+3. The files and classes affected.
+4. A before/after demonstration or output example.
+5. A validation result.
+
+Assignment 1's build scripts, documentation, compiler warnings, and output cleanup are valuable setup improvements, but they should not be counted as one of the three major feature changes by themselves. Assignments 2 through 4 provide stronger behavioral and architectural changes.
+
+The final version should make the changes more drastic than isolated assignment-by-assignment improvements by completing these integration goals where required:
+
+- Add a `ToolkitApp` main menu that launches the quiz and RPG modules, or document and receive approval for keeping separate executables.
+- Add at least two concrete `Question` types, such as multiple-choice and true/false, behind the same abstract interface.
+- Reuse shared validation or application code instead of duplicating all interaction logic in each `main()` function.
+- Demonstrate cross-module behavior in one end-to-end run or provide a documented reason why the modules remain separate.
+- Include test evidence for normal behavior, invalid input, malformed data, defeated combatants, and termination safety.
 
 ### Change 1: Refactoring
 
-The previous assignments are organized into separate improved projects. Menus, file handling, quiz logic, combat logic, and output responsibilities are separated from `main()` where practical.
+The previous assignments are organized into separate improved projects, with headers, source files, data, READMEs, and build scripts. The final integration target is to move application flow into `ToolkitApp` and keep menus, file handling, quiz logic, combat logic, and output responsibilities out of `main()` where practical.
 
 ### Change 2: Inheritance and polymorphism
 
-The quiz introduces the abstract `Question` interface, and the RPG battle introduces the abstract `Combatant` interface. Derived classes override virtual behavior and are used through base-class references or smart pointers.
+The quiz introduces the abstract `Question` interface, and the RPG battle introduces the abstract `Combatant` interface. Derived classes override virtual behavior and are used through base-class references or smart pointers. The final version should demonstrate multiple concrete question types and visibly exercise the virtual calls.
 
 ### Change 3: User interaction and validation
 
-Fixed demonstrations are expanded into interactive workflows. Users can navigate the quiz, answer questions, choose RPG actions, and receive feedback when input or data is invalid.
+Fixed demonstrations are expanded into interactive workflows. Users can navigate the quiz, answer questions, choose RPG actions, and receive feedback when input or data is invalid. The final evidence must show both successful workflows and rejected invalid input rather than only documenting the intended behavior.
+
+### Current assessment
+
+- Assignment 1 is a moderate setup and reproducibility improvement, but is not a major feature change by itself.
+- Assignment 2 is a major behavioral improvement because it preserves CSV generation and adds a menu, scored quiz, polymorphic question handling, and validation.
+- Assignment 3 is a major architectural and behavioral improvement because it adds a combatant hierarchy, virtual behavior, player actions, health rules, and a battle loop.
+- Assignment 4 is a major systems improvement because it preserves the tournament and adds safe ownership, deterministic demonstrations, logs, progression, final results, and termination safeguards.
+- A unified application entry point and stronger shared abstractions remain the clearest next steps if the final submission must be a single culmination project.
 
 ## 10. Constraints and validation
 
