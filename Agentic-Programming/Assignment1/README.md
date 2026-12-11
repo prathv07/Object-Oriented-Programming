@@ -11,6 +11,8 @@ The project is self-contained and uses standard C++ only.
 - A C++17-compatible `g++` compiler
 - PowerShell if using the build script
 
+Project files include `Hello.cpp`, `build.ps1`, `verify.ps1`, `README.md`, `.gitignore`, and an output-evidence image.
+
 ## Compile with g++
 
 From this `Assignment1` directory, run:
@@ -57,6 +59,18 @@ From a clean checkout, run the build script and then the executable:
 ```
 
 The build script reports compilation success only after `g++` returns a successful exit code. The program itself reports execution success after it starts. Assignment 1 does not read external files or accept user input, so missing-file and invalid-input tests do not apply.
+
+For an automated clean-build and output check, run:
+
+```powershell
+.\verify.ps1
+```
+
+The verification script rebuilds the program, runs it, and compares its output with the documented expected output.
+
+### Build and run evidence
+
+![Assignment 1 build and run output](images/build-and-run.svg)
 
 ## Expected output
 

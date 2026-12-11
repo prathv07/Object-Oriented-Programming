@@ -1,7 +1,7 @@
 #include "Battle.h"
+#include "InputHelper.h"
 
 #include <iostream>
-#include <string>
 
 Battle::Battle(Combatant& player, Combatant& enemy)
     : player(player), enemy(enemy)
@@ -11,7 +11,6 @@ Battle::Battle(Combatant& player, Combatant& enemy)
 void Battle::run()
 {
     constexpr int maxTurns = 20;
-    std::string action;
 
     std::cout << "\n=== Assignment 3: RPG Battle ===\n";
     std::cout << player.getName() << " vs. " << enemy.getName() << '\n';
@@ -22,15 +21,10 @@ void Battle::run()
                   << player.getMaxHealth() << " | " << enemy.getName() << " HP: "
                   << enemy.getHealth() << '/' << enemy.getMaxHealth() << '\n';
 
-        do {
-            std::cout << "Choose action: (A)ttack or (D)efend: ";
-            std::getline(std::cin, action);
-            if (action != "A" && action != "a" && action != "D" && action != "d") {
-                std::cout << "Invalid action. Enter A or D.\n";
-            }
-        } while (action != "A" && action != "a" && action != "D" && action != "d");
+        const char action = InputHelper::readChoice(
+            "Choose action: (A)ttack or (D)efend: ", "AD");
 
-        if (action == "D" || action == "d") {
+        if (action == 'D') {
             player.defend();
             std::cout << player.getName() << " prepares to defend.\n";
         } else {

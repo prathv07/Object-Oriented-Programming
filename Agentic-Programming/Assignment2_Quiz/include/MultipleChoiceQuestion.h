@@ -14,6 +14,8 @@ public:
 
     void display() const override;
     bool checkAnswer(const std::string& answer) const override;
+    bool isValidAnswer(const std::string& answer) const override;
+    std::string answerPrompt() const override;
 
 private:
     std::string prompt;

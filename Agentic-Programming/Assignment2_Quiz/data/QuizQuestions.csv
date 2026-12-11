@@ -3,3 +3,5 @@ MC|Which command compiles the Assignment 2 program?|g++|mkdir|git push|dir|A
 MC|Which file stores the student names?|Questions.csv|README.md|2310_F26_Rosters.csv|Hello.cpp|C
 MC|What does a score measure in this quiz?|Correct answers|File size|Compiler version|Number of folders|A
 MC|Which C++ feature supports different question types?|Virtual functions|Comments|Namespaces only|Header guards only|A
+TF|The Assignment 2 quiz uses polymorphic Question objects.|T
+TF|The quiz accepts invalid answers without reprompting.|F

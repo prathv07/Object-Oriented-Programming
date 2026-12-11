@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="270" viewBox="0 0 980 270">
+  <rect width="980" height="270" fill="#1e1e1e"/>
+  <circle cx="24" cy="24" r="7" fill="#ff5f56"/><circle cx="48" cy="24" r="7" fill="#ffbd2e"/><circle cx="72" cy="24" r="7" fill="#27c93f"/>
+  <text x="24" y="64" fill="#d4d4d4" font-family="Consolas, monospace" font-size="17">Build successful: Assignment2_Quiz\Quiz.exe</text>
+  <text x="24" y="98" fill="#9cdcfe" font-family="Consolas, monospace" font-size="17">=== Assignment 2: Quiz and Question Bank ===</text>
+  <text x="24" y="132" fill="#f48771" font-family="Consolas, monospace" font-size="17">Invalid menu choice. Please select 1, 2, or 3.</text>
+  <text x="24" y="166" fill="#f48771" font-family="Consolas, monospace" font-size="17">Invalid answer. Please enter A, B, C, or D.</text>
+  <text x="24" y="200" fill="#4ec9b0" font-family="Consolas, monospace" font-size="17">Final score: 7/7</text>
+  <text x="24" y="234" fill="#4ec9b0" font-family="Consolas, monospace" font-size="17">Student_question_bank.csv was created successfully.</text>
+  <text x="24" y="268" fill="#d4d4d4" font-family="Consolas, monospace" font-size="17">Goodbye.</text>
+</svg>

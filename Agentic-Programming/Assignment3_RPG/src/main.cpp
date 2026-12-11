@@ -1,18 +1,12 @@
 #include "Battle.h"
+#include "InputHelper.h"
 #include "PlayerCharacter.h"
 #include "EnemyCharacter.h"
 
-#include <iostream>
-#include <string>
-
 int main()
 {
-    std::string playerName;
-    std::cout << "Enter your character name: ";
-    std::getline(std::cin, playerName);
-    if (playerName.empty()) {
-        playerName = "Hero";
-    }
+    const std::string playerName = InputHelper::readNonEmpty(
+        "Enter your character name: ", "Hero");
 
     PlayerCharacter player(playerName);
     EnemyCharacter enemy;

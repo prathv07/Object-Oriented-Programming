@@ -24,3 +24,17 @@ bool MultipleChoiceQuestion::checkAnswer(const std::string& answer) const
     return answer.size() == 1 &&
            static_cast<char>(std::toupper(static_cast<unsigned char>(answer[0]))) == correctAnswer;
 }
+
+bool MultipleChoiceQuestion::isValidAnswer(const std::string& answer) const
+{
+    if (answer.size() != 1) {
+        return false;
+    }
+    const char choice = static_cast<char>(std::toupper(static_cast<unsigned char>(answer[0])));
+    return choice >= 'A' && choice <= 'D';
+}
+
+std::string MultipleChoiceQuestion::answerPrompt() const
+{
+    return "Answer (A-D): ";
+}

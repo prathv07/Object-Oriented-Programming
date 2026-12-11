@@ -1,14 +1,16 @@
 #include "Quiz.h"
 #include "MultipleChoiceQuestion.h"
+#include "TrueFalseQuestion.h"
 
 #include <array>
-#include <cctype>
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <vector>
 
 bool Quiz::loadFromFile(const std::string& filename)
 {
+    questions.clear();
     std::ifstream input(filename);
     if (!input) {
         std::cerr << "Error: Could not open quiz file: " << filename << '\n';
@@ -24,25 +26,25 @@ bool Quiz::loadFromFile(const std::string& filename)
         }
 
         std::stringstream parser(line);
-        std::string type;
-        std::string prompt;
-        std::array<std::string, 4> options;
-        std::string answer;
-        std::getline(parser, type, '|');
-        std::getline(parser, prompt, '|');
-        for (std::string& option : options) {
-            std::getline(parser, option, '|');
+        std::vector<std::string> fields;
+        std::string field;
+        while (std::getline(parser, field, '|')) {
+            fields.push_back(field);
         }
-        std::getline(parser, answer, '|');
 
-        if (type != "MC" || prompt.empty() || answer.size() != 1 ||
-            answer[0] < 'A' || answer[0] > 'D') {
+        if (fields.size() == 7 && fields[0] == "MC" && !fields[1].empty() &&
+            fields[6].size() == 1 && fields[6][0] >= 'A' && fields[6][0] <= 'D') {
+            std::array<std::string, 4> options{fields[2], fields[3], fields[4], fields[5]};
+            questions.push_back(std::make_unique<MultipleChoiceQuestion>(
+                fields[1], options, fields[6][0]));
+        } else if (fields.size() == 3 && fields[0] == "TF" && !fields[1].empty() &&
+                   (fields[2] == "T" || fields[2] == "F")) {
+            questions.push_back(std::make_unique<TrueFalseQuestion>(
+                fields[1], fields[2] == "T"));
+        } else {
             std::cerr << "Error: Malformed quiz record on line " << lineNumber << '\n';
             return false;
         }
-
-        questions.push_back(std::make_unique<MultipleChoiceQuestion>(
-            prompt, options, answer[0]));
     }
 
     if (questions.empty()) {
@@ -62,16 +64,12 @@ void Quiz::run() const
         std::cout << "\nQuestion " << (i + 1) << " of " << questions.size() << '\n';
         questions[i]->display();
         do {
-            std::cout << "Answer (A-D): ";
+            std::cout << questions[i]->answerPrompt();
             std::getline(std::cin, answer);
-            if (answer.size() != 1 ||
-                std::toupper(static_cast<unsigned char>(answer[0])) < 'A' ||
-                std::toupper(static_cast<unsigned char>(answer[0])) > 'D') {
-                std::cout << "Invalid answer. Please enter A, B, C, or D.\n";
+            if (!questions[i]->isValidAnswer(answer)) {
+                std::cout << "Invalid answer. Please use the choices shown.\n";
             }
-        } while (answer.size() != 1 ||
-                 std::toupper(static_cast<unsigned char>(answer[0])) < 'A' ||
-                 std::toupper(static_cast<unsigned char>(answer[0])) > 'D');
+        } while (!questions[i]->isValidAnswer(answer));
 
         if (questions[i]->checkAnswer(answer)) {
             ++score;

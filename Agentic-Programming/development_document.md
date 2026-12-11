@@ -239,9 +239,9 @@ Fixed demonstrations are expanded into interactive workflows. Users can navigate
 ### Current assessment
 
 - Assignment 1 is a moderate setup and reproducibility improvement, but is not a major feature change by itself.
-- Assignment 2 is a major behavioral improvement because it preserves CSV generation and adds a menu, scored quiz, polymorphic question handling, and validation.
-- Assignment 3 is a major architectural and behavioral improvement because it adds a combatant hierarchy, virtual behavior, player actions, health rules, and a battle loop.
-- Assignment 4 is a major systems improvement because it preserves the tournament and adds safe ownership, deterministic demonstrations, logs, progression, final results, and termination safeguards.
+- Assignment 2 is a major behavioral improvement because it preserves CSV generation and adds a menu, scored mixed-type quiz, polymorphic question handling, type-marked records, and validation.
+- Assignment 3 is a major architectural and behavioral improvement because it adds a combatant hierarchy, virtual behavior, centralized `InputHelper` validation, player actions, health rules, and a battle loop.
+- Assignment 4 is a major systems improvement because it preserves the tournament and adds safe ownership, configurable validated input, deterministic demonstrations, logs, progression, final results, and termination safeguards.
 - A unified application entry point and stronger shared abstractions remain the clearest next steps if the final submission must be a single culmination project.
 
 ## 10. Constraints and validation
@@ -365,15 +365,16 @@ Assignment 1 is a reproducible C++ setup project.
 - `.gitignore` excludes compiled executables and object files.
 - `Hello.cpp` preserves both original Hello World messages and reports that the program executed successfully.
 - The build script, rather than the program, reports compilation success.
+- `verify.ps1` rebuilds the program and compares actual output with the documented expected output.
 
 ### Assignment 2
 
 Assignment 2 is implemented in `Assignment2_Quiz`.
 
 - It preserves generation of `Student_question_bank.csv` from the roster and open-ended question files.
-- It adds a menu-based multiple-choice quiz with scoring and answer validation.
-- It uses `Question`, `MultipleChoiceQuestion`, and `Quiz` classes with `std::unique_ptr<Question>` ownership.
-- It compiled successfully and produced a tested `5/5` quiz run, invalid-input feedback, generated question-bank output, and a clean exit.
+- It adds a menu-based mixed multiple-choice/true-false quiz with scoring and answer validation.
+- It uses `Question`, `MultipleChoiceQuestion`, `TrueFalseQuestion`, and `Quiz` classes with `std::unique_ptr<Question>` ownership.
+- It compiled successfully and produced a tested `7/7` quiz run, invalid-input feedback, generated question-bank output, and a clean exit.
 
 ### Assignment 3
 
@@ -381,6 +382,7 @@ Assignment 3 is implemented in `Assignment3_RPG`.
 
 - It adds `Combatant`, `PlayerCharacter`, `EnemyCharacter`, and `Battle` classes.
 - It uses virtual combat behavior through base-class references.
+- It centralizes name and action validation in `InputHelper`.
 - It validates attack and defend actions, prevents health below zero, and reports a winner.
 - It compiled successfully and completed a player-versus-enemy battle.
 
@@ -391,6 +393,7 @@ Assignment 4 is implemented in `Assignment4_Battle`.
 - It preserves the original multi-NPC tournament workflow.
 - It replaces raw owning pointers with `std::unique_ptr`.
 - It uses reproducible random selection and detailed battle logs.
+- It validates the user-selected NPC count and random seed through `InputHelper`.
 - It awards experience, updates levels, reports final statistics, and identifies a champion.
 - It uses a maximum battle-turn limit to guarantee termination.
 - It compiled successfully and completed a nine-round tournament with `NPC_5` as the demonstrated champion.
