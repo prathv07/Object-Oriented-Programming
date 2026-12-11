@@ -4,113 +4,89 @@
 
 **OOP Toolkit: Improving Previous C++ Assignments with Codex**
 
-## GitHub Repository
+## GitHub repository
 
-GitHub folder: https://github.com/prathv07/Object-Oriented-Programming/tree/main/Agentic-Programming
+Repository folder: <https://github.com/prathv07/Object-Oriented-Programming/tree/main/Agentic-Programming>
 
-Project folder: `agentic-Programming`
+Project directory: `Agentic-Programming`
 
-## 1. Project Scope
+## 1. Project scope
 
-This project improves the previous C++ assignments from this course and combines their strongest concepts into one organized OOP Toolkit.
+This project improves the previous C++ assignments from the course while preserving their original ideas. The improvements focus on organization, reproducible builds, user interaction, validation, inheritance, polymorphism, testing, and documentation.
 
-The project contains two main modules:
+The original Lab 1, Lab 2, Lab 3, and Lab 4 files remain available as reference implementations. Improved versions are created in the `Agentic-Programming` directory rather than replacing the original lab files.
 
-1. An interactive question-bank and quiz module based on Lab 2.
-2. An enhanced RPG battle simulator based on Labs 3 and 4.
+Assignment 5 was primarily a quiz about inheritance and polymorphism rather than a standalone coding project. Its concepts are applied where appropriate to the quiz and RPG designs.
 
-The project will preserve the original ideas from the previous assignments while adding improved organization, user interaction, validation, inheritance, polymorphism, testing, and documentation.
+The current implementation contains separate improved projects for Assignments 1 through 4. A unified application menu is a planned integration step; it is not claimed as complete yet.
 
-The existing Lab 2, Lab 3, and Lab 4 files will be refactored and extended rather than discarded and replaced with an unrelated project.
+## 2. Improvements to previous assignments
 
-Assignment 5 was primarily a quiz about inheritance and polymorphism rather than a standalone coding project. Its concepts will be applied directly to the new RPG and quiz classes.
-
-## 2. Improvements to Previous Assignments
-
-| Previous assignment | Improvement in this project |
+| Previous assignment | Improvement |
 |---|---|
-| Lab 1: Setup | Add a complete README, build instructions, organized folders, and a repeatable compile/run process. |
-| Lab 2: Ice Breaker | Convert the CSV question-bank program into an interactive quiz module with menus, scoring, validation, and feedback. |
-| Lab 3: RPG Class Objects | Refactor the RPG class into a reusable combatant design with clearer responsibilities and validation. |
-| Lab 4: RPG Class Relationships | Improve the battle system with player interaction, battle logs, better output, and a controlled battle loop. |
-| Assignment 5 concepts | Apply inheritance, virtual functions, and polymorphism to questions and RPG combatants. |
+| Lab 1: Setup | Added a README, build instructions, organized files, compiler warnings, and a repeatable build script. |
+| Lab 2: Ice Breaker | Preserved CSV question assignment and added an interactive multiple-choice quiz, scoring, validation, feedback, and question classes. |
+| Lab 3: RPG Class Objects | Refactored the basic RPG data model into an abstract combatant design with player and enemy classes, health rules, and virtual behavior. |
+| Lab 4: RPG Class Relationships | Preserved the multi-NPC tournament idea and added safe ownership, reproducible randomness, battle logs, experience, final results, and a turn limit. |
+| Assignment 5 concepts | Applied abstract classes, virtual functions, base-class references, and polymorphic ownership to the quiz and RPG work. |
 
-## 3. Purpose and Success Criteria
+## 3. Purpose and success criteria
 
-The purpose of this project is to improve previous C++ assignments using AI coding agents while applying object-oriented design principles.
-
-The final application will open with a menu that allows the user to:
-
-1. Start an interactive quiz using the existing question-bank files.
-2. Start an RPG battle using improved versions of the previous RPG classes.
-3. Exit the application.
+The purpose is to demonstrate how coding agents can improve existing object-oriented C++ assignments without discarding their useful functionality.
 
 The project is successful when:
 
-- The application compiles from a clean checkout.
-- Both modules can be run from the main menu.
-- The useful functionality from Labs 1–4 is preserved or meaningfully improved rather than discarded.
+- Each improved project builds from its README instructions.
+- The useful functionality from Labs 1 through 4 is preserved or meaningfully improved.
 - New features are clearly demonstrated.
-- Inheritance and polymorphism are visible in both the design and program behavior.
-- Invalid input does not crash the program.
+- Inheritance and polymorphism are visible in the quiz and RPG designs.
+- Invalid input and invalid data are handled without crashes.
 - The Developer, Evaluator, and Tester agents each perform their assigned roles.
-- Screenshots or a video demonstrate the completed application.
+- Screenshots or a live demonstration show the improved applications working.
+- A later integration step can launch the quiz and RPG modules from one application menu, if that requirement remains necessary after review.
 
-## 4. Recommended Architecture
-
-The application will be separated into three practical areas:
-
-| Area | Responsibility |
-|---|---|
-| Application/UI | Main menu, prompts, input validation, and console output. |
-| Quiz | Question classes, question loading, answer checking, and scoring. |
-| RPG | Combatant classes, actions, turns, battle rules, and battle output. |
-
-`main()` should start `ToolkitApp` rather than contain quiz parsing, scoring, or combat calculations. The implementation should use C++17 or the course-required C++ standard, the standard library, and `std::unique_ptr` for polymorphic ownership where needed.
-
-## Proposed Folder Structure
+## 4. Current project structure
 
 ```text
-agentic-Programming/
-├── README.md
+Agentic-Programming/
 ├── development_document.md
-├── data/
-│   └── Questions.csv
-├── include/
-│   ├── ToolkitApp.h
-│   ├── InputHelper.h
-│   ├── Question.h
-│   ├── MultipleChoiceQuestion.h
-│   ├── TrueFalseQuestion.h
-│   ├── Quiz.h
-│   ├── Combatant.h
-│   ├── PlayerCharacter.h
-│   ├── EnemyCharacter.h
-│   └── Battle.h
-├── src/
-├── tests/
-└── images/
+├── Assignment1/
+│   ├── Hello.cpp
+│   ├── README.md
+│   ├── build.ps1
+│   └── .gitignore
+├── Assignment2_Quiz/
+│   ├── data/
+│   ├── include/
+│   ├── src/
+│   ├── README.md
+│   ├── build.ps1
+│   └── .gitignore
+├── Assignment3_RPG/
+│   ├── include/
+│   ├── src/
+│   ├── README.md
+│   ├── build.ps1
+│   └── .gitignore
+└── Assignment4_Battle/
+    ├── include/
+    ├── src/
+    ├── README.md
+    ├── build.ps1
+    └── .gitignore
 ```
 
-The exact filenames may change during implementation, but the project should remain separated into application, quiz, RPG, test, data, and documentation components.
+The exact filenames may change during later integration, but each assignment remains separated into source, headers, data where needed, documentation, and build files.
 
-## 5. Classes and Responsibilities
+## 5. Classes and responsibilities
 
-### Application classes
-
-| Class | Responsibility |
-|---|---|
-| `ToolkitApp` | Displays the main menu and starts the selected module. |
-| `InputHelper` | Validates menu choices, numbers, and text input. |
-
-### Quiz classes
+### Quiz module
 
 | Class | Responsibility |
 |---|---|
-| `Question` | Abstract base class for quiz questions. |
-| `MultipleChoiceQuestion` | Displays multiple-choice questions and checks answers. |
-| `TrueFalseQuestion` | Displays true/false questions and checks answers. |
-| `Quiz` | Loads questions, runs the quiz, and calculates the score. |
+| `Question` | Abstract interface for displaying a question and checking an answer. |
+| `MultipleChoiceQuestion` | Stores choices, displays them, and checks an A-D answer. |
+| `Quiz` | Loads question records, owns questions through `std::unique_ptr<Question>`, runs the quiz, and calculates the score. |
 
 Suggested interface:
 
@@ -123,16 +99,16 @@ public:
 };
 ```
 
-`Quiz` will store different question types through `std::unique_ptr<Question>` and call virtual functions without depending on the concrete type.
+The current Assignment 2 implementation uses multiple-choice records. A `TrueFalseQuestion` class remains optional future work and must not be presented as implemented until it exists and is tested.
 
-### RPG classes
+### RPG battle module
 
 | Class | Responsibility |
 |---|---|
-| `Combatant` | Abstract base class for shared combat statistics and behavior. |
+| `Combatant` | Abstract interface and shared state for combat behavior. |
 | `PlayerCharacter` | Represents the user-controlled character. |
 | `EnemyCharacter` | Represents the computer-controlled opponent. |
-| `Battle` | Controls turns, attacks, victory, and defeat. |
+| `Battle` | Controls turns, actions, damage, victory, and defeat. |
 
 Suggested interface:
 
@@ -147,131 +123,132 @@ public:
 };
 ```
 
-The derived classes will override virtual combat behavior so that the battle invokes player and enemy behavior polymorphically.
+### Tournament module
 
-The following are optional and should not be required for the first version: `RandomGenerator`, `CsvRepository`, `QuizResult`, `BattleResult`, multiple simultaneous players, saving systems, and difficulty systems.
+Assignment 4 uses the original Lab 4 tournament concept. Its `Game` class owns multiple `RPG` objects, selects active opponents, runs rounds, updates experience, records results, and identifies the champion. The project uses `std::unique_ptr` for ownership and a maximum battle-turn limit for termination safety.
 
-## 6. Inputs and Outputs
+## 6. Inputs and outputs
 
 ### Inputs
 
-- Main menu choice: quiz, RPG battle, or exit.
-- Quiz answers entered by the user.
-- Player name and any small character/action selection required by the battle.
-- The quiz will use `Questions.csv` as its primary question source. The existing Lab 2 program may continue generating `Student_question_bank.csv` as an output file, but the quiz will not require that file to exist before starting.
+- Assignment 2 menu choices and quiz answers.
+- Assignment 3 player name and attack/defend actions.
+- Assignment 4 uses generated NPCs and a fixed random seed for reproducible demonstrations.
+- Assignment 2 uses the roster and question files in its `data` directory.
 
-The quiz module will reuse the existing `Questions.csv` format from Lab 2. `Student_question_bank.csv` may be used as generated output or as an optional question source if its format is compatible.
-
-Before implementation, the CSV data must be checked against the question classes. The current Lab 2 `Questions.csv` contains one open-ended question prompt per line, not explicit multiple-choice or true/false records. To support the planned `MultipleChoiceQuestion` and `TrueFalseQuestion` classes without making unsupported assumptions, the quiz data will be extended with a small documented type marker for new records. Existing prompt-only records will remain usable as legacy question data or will be converted during the quiz-data preparation milestone.
-
-If additional question data is needed, it will be added using the same format as the existing files rather than creating an unrelated file format.
+The original Lab 2 `Questions.csv` contains open-ended prompts rather than answer-key records. Assignment 2 preserves those prompts for student-question-bank generation and uses a separate documented multiple-choice data file for scored quiz behavior.
 
 ### Outputs
 
-- Main menu and clear prompts.
+- Clear menus and prompts.
 - Quiz questions, answer feedback, and final score.
-- Battle turns, action results, damage dealt, remaining health, and final winner.
-- Friendly errors for missing files, malformed data, invalid choices, and invalid answers.
+- Student-question-bank generation output.
+- RPG battle turns, actions, damage, health, and winner.
+- Tournament rounds, hit/miss logs, experience changes, champion, and final statistics.
+- Friendly errors for missing files, malformed records, invalid choices, and invalid answers.
 
-## 7. RPG Scope
+## 7. Scope boundaries
 
-The first version will implement one player character battling one enemy character. The player will be able to choose from a small number of actions, such as attacking or defending.
+The first RPG battle version supports one player character against one enemy. The separate Assignment 4 tournament supports multiple generated NPCs because that behavior is central to Lab 4.
 
-The battle will continue until one combatant is defeated. The program will display each turn, the damage dealt, remaining health, and the final winner.
+The following remain outside the required scope:
 
-Multiple simultaneous players, maps, inventories, spells, networking, and advanced equipment systems are outside the scope of this assignment.
+- Graphical user interface
+- Online multiplayer or networking
+- Database storage or user accounts
+- Complex inventories, maps, spells, or equipment systems
+- Advanced CSV parsing
+- Multiple simultaneous battles
 
-## 8. Required Milestones
+## 8. Required milestones
 
 ### Milestone 1: Refactor and organize
 
-- Create the `agentic-Programming` folder.
-- Organize the application into headers, source files, data files, and tests.
-- Preserve the useful functionality from Labs 1–4.
-- Add a README with compile and run instructions.
+- Create the `Agentic-Programming` project directory.
+- Organize each improved assignment into readable folders.
+- Preserve useful functionality from Labs 1 through 4.
+- Add README files with compile and run instructions.
 
 ### Milestone 2: Add the quiz module
 
-- Load the existing question-bank data.
+- Load question data.
+- Preserve student-question-bank generation.
 - Add a menu-based quiz.
 - Display questions and accept answers.
 - Track and display the score.
-- Handle invalid answers and missing files.
+- Handle invalid answers and missing or malformed files.
 
 ### Milestone 3: Add the RPG module
 
 - Create an abstract `Combatant` class.
-- Create `PlayerCharacter` and `EnemyCharacter` derived classes.
+- Create player and enemy derived classes.
 - Use virtual functions for combat behavior.
 - Add a player-versus-enemy battle loop.
 - Display battle results.
 
 ### Milestone 4: Test and polish
 
-- Add input validation.
-- Test edge cases.
-- Improve console output.
+- Test normal workflows and edge cases.
+- Improve console output and documentation.
 - Capture screenshots or video.
-- Update the development document based on the results.
+- Update this document with implementation evidence and known limitations.
+- Decide whether a unified `ToolkitApp` menu is required for the final submission.
 
-## Three Major Development Changes
+## 9. Three major development changes
 
 ### Change 1: Refactoring
 
-The previous assignments will be reorganized into clearer modules and classes. Responsibilities will be separated so that menus, file handling, quiz logic, and RPG logic are not all placed inside `main()`.
+The previous assignments are organized into separate improved projects. Menus, file handling, quiz logic, combat logic, and output responsibilities are separated from `main()` where practical.
 
 ### Change 2: Inheritance and polymorphism
 
-The application will introduce abstract base classes such as `Question` and `Combatant`. Derived classes will override virtual functions and will be stored through base-class pointers or smart pointers.
+The quiz introduces the abstract `Question` interface, and the RPG battle introduces the abstract `Combatant` interface. Derived classes override virtual behavior and are used through base-class references or smart pointers.
 
 ### Change 3: User interaction and validation
 
-The previous programs will be changed from fixed demonstrations into interactive applications. Users will navigate menus, answer questions, control battles, and receive clear feedback when invalid input is entered.
+Fixed demonstrations are expanded into interactive workflows. Users can navigate the quiz, answer questions, choose RPG actions, and receive feedback when input or data is invalid.
 
-## 9. Constraints and Validation
+## 10. Constraints and validation
 
-The application must maintain these rules:
+The implementation must follow these rules:
 
-- Question data must contain enough information to display and check each question.
+- Question records must contain enough information to display and check each question.
 - Health, damage, and score values cannot become invalid negative values.
 - A defeated combatant cannot attack.
-- A battle must terminate; a controlled turn limit may be used as a safety guard.
-- Invalid user input must be rejected or reprompted without crashing.
-- The project should use standard C++ only and avoid external libraries.
+- Every battle must terminate; a controlled turn limit may be used as a safety guard.
+- Invalid input must be rejected or reprompted without crashing.
+- The projects should use standard C++17 and avoid external libraries.
 
 Validation will include:
 
-- Correct and incorrect multiple-choice and true/false answers.
-- All-correct, all-incorrect, and mixed quiz results.
-- Missing, empty, and malformed question files.
-- Invalid menu choices, blank names, and invalid answers.
-- Minimum health, immediate defeat, and repeated battle scenarios.
-- Clean rebuild and normal execution from the README instructions.
+- Correct, incorrect, and mixed quiz answers.
+- Invalid menu choices and invalid answers.
+- Missing and malformed quiz data.
+- Blank player names and invalid battle actions.
+- Minimum health, immediate defeat, repeated battles, and tournament completion.
+- Clean rebuild and normal execution from each README.
 - Verification that virtual calls operate through `Question` and `Combatant` base references.
 
-## 10. UML Suggestions
+## 11. UML suggestions
 
 Create one class diagram and two sequence diagrams.
 
 ```text
-ToolkitApp --> Quiz
-ToolkitApp --> Battle
 Quiz o-- "many" Question
 Question <|-- MultipleChoiceQuestion
-Question <|-- TrueFalseQuestion
 Battle o-- "two" Combatant
 Combatant <|-- PlayerCharacter
 Combatant <|-- EnemyCharacter
 ```
 
-Mark `Question` and `Combatant` as abstract. Show their virtual functions and the overrides in each derived class.
+Mark `Question` and `Combatant` as abstract. Show virtual functions and derived overrides.
 
 Sequence diagrams should show:
 
-1. `ToolkitApp -> Quiz -> Question`: display a polymorphic question, read an answer, check it, and update the score.
-2. `ToolkitApp -> Battle -> Combatant`: choose an action, call virtual combat behavior, apply damage, check `isAlive()`, and repeat until the battle ends.
+1. `Quiz -> Question`: display a polymorphic question, read an answer, check it, and update the score.
+2. `Battle -> Combatant`: choose an action, call virtual combat behavior, apply damage, check `isAlive()`, and repeat until the battle ends.
 
-## 11. Agent Specifications
+## 12. Agent specifications
 
 ### Developer Agent
 
@@ -279,12 +256,12 @@ The Developer Agent implements one approved feature at a time.
 
 Responsibilities:
 
-- Read the development document before editing.
+- Read this document before editing.
 - Inspect existing files before making changes.
 - Preserve working functionality from previous labs.
 - Implement only the current milestone.
-- Explain which files were changed.
-- Compile the program after making changes.
+- Explain changed files and assumptions.
+- Compile the program after changes.
 
 The Developer Agent cannot move to the next feature until the human programmer reviews the changes.
 
@@ -296,12 +273,10 @@ Responsibilities:
 
 - Check whether the requested feature was implemented.
 - Check whether the design follows OOP principles.
-- Check whether the code uses appropriate classes and responsibilities.
+- Check class responsibilities and scope.
 - Check whether inheritance and polymorphism are used meaningfully.
 - Identify missing requirements, unnecessary complexity, or regressions.
-- Recommend specific corrections.
-
-The Evaluator Agent does not make changes unless the human programmer approves them.
+- Recommend specific corrections without modifying files unless approved.
 
 ### Tester Agent
 
@@ -309,79 +284,95 @@ The Tester Agent compiles and runs the application.
 
 Responsibilities:
 
-- Test the normal quiz workflow.
-- Test the normal RPG workflow.
-- Test invalid menu choices.
-- Test missing or malformed input files.
-- Test invalid answers.
-- Test defeated combatants.
+- Test normal quiz and RPG workflows.
+- Test invalid menu choices and answers.
+- Test missing or malformed input files where applicable.
+- Test defeated combatants and tournament completion.
 - Check for crashes, infinite loops, incorrect scores, and incorrect battle results.
 - Report each test as pass or fail.
 
-The human programmer reviews the test report and sends approved fixes back to the Developer Agent.
+The human programmer reviews the test report and approves any fixes before the Developer Agent continues.
 
-## 12. Programmer-in-the-Loop Pipeline
+## 13. Programmer-in-the-loop workflow
 
-The agents will not independently modify the project without human review.
-
-The workflow will be:
+The agents do not independently change the project without human review.
 
 1. The human programmer selects a milestone.
-2. The Developer Agent proposes and implements the change.
+2. The Developer Agent proposes and implements the scoped change.
 3. The human programmer reviews the changed files.
-4. The Evaluator Agent checks the implementation against the development document.
+4. The Evaluator Agent checks the implementation against this document.
 5. The Tester Agent compiles and tests the program.
-6. The human programmer decides which corrections should be implemented.
+6. The human programmer approves corrections.
 7. The process repeats for the next milestone.
 
 Pipeline:
 
 `Developer -> Human Review -> Evaluator -> Tester -> Human Review -> Developer`
 
-## Agent Execution Evidence
-
-For each milestone, the GitHub repository will contain evidence of the agent workflow.
+## 14. Agent execution evidence
 
 | Milestone | Developer result | Evaluator result | Tester result |
 |---|---|---|---|
-| Project organization | Created folders and initial files | Checked structure and responsibilities | Verified clean compilation |
-| Quiz module | Implemented quiz functionality | Checked scoring and class design | Tested valid and invalid quiz input |
-| RPG module | Implemented combat classes and battle loop | Checked inheritance and polymorphism | Tested combat, defeat, and turn limits |
-| Final polish | Added validation and documentation | Reviewed final requirements | Performed final regression testing |
+| Project organization | Created organized assignment folders and build files | Checked structure and responsibilities | Verified clean compilation |
+| Quiz module | Implemented quiz functionality and preserved CSV generation | Checked scoring and class design | Tested valid and invalid quiz input |
+| RPG module | Implemented combat classes and battle loop | Checked inheritance and polymorphism | Tested combat, defeat, and termination |
+| Final polish | Added validation and documentation | Reviewed final requirements | Performed regression testing |
 
-The human programmer will review and approve each stage before the next agent begins.
+## 15. Implementation evidence
 
-## 13. Development Document Iterations
+### Assignment 1
 
-The development document will be updated throughout the project.
+Assignment 1 is a reproducible C++ setup project.
 
-### Version 1: Initial plan
+- `build.ps1` compiles with `g++ -std=c++17 -Wall -Wextra -pedantic`.
+- `README.md` documents purpose, requirements, manual compilation, script usage, execution, and expected output.
+- `.gitignore` excludes compiled executables and object files.
+- `Hello.cpp` preserves both original Hello World messages and reports that the program executed successfully.
+- The build script, rather than the program, reports compilation success.
 
-Defines the project purpose, initial architecture, classes, agents, and validation strategy.
+### Assignment 2
 
-### Version 2: Revised design
+Assignment 2 is implemented in `Assignment2_Quiz`.
 
-Updates the class design after inspecting the existing Lab 2, Lab 3, and Lab 4 code. Removes features that are unnecessary or too large for the assignment.
+- It preserves generation of `Student_question_bank.csv` from the roster and open-ended question files.
+- It adds a menu-based multiple-choice quiz with scoring and answer validation.
+- It uses `Question`, `MultipleChoiceQuestion`, and `Quiz` classes with `std::unique_ptr<Question>` ownership.
+- It compiled successfully and produced a tested `5/5` quiz run, invalid-input feedback, generated question-bank output, and a clean exit.
 
-### Version 3: Implementation-based revision
+### Assignment 3
 
-Updates the document after the first working quiz and RPG features are implemented. Records design changes, testing results, and discovered limitations.
+Assignment 3 is implemented in `Assignment3_RPG`.
 
-### Version 4: Final revision
+- It adds `Combatant`, `PlayerCharacter`, `EnemyCharacter`, and `Battle` classes.
+- It uses virtual combat behavior through base-class references.
+- It validates attack and defend actions, prevents health below zero, and reports a winner.
+- It compiled successfully and completed a player-versus-enemy battle.
 
-Documents the final architecture, completed features, test results, screenshots, and known limitations.
+### Assignment 4
 
-Commit these separately to GitHub:
+Assignment 4 is implemented in `Assignment4_Battle`.
 
-- Create initial development document
-- Revise architecture after inspecting previous labs
-- Add quiz module design and validation plan
-- Add RPG and polymorphism design
-- Finalize testing and implementation results
+- It preserves the original multi-NPC tournament workflow.
+- It replaces raw owning pointers with `std::unique_ptr`.
+- It uses reproducible random selection and detailed battle logs.
+- It awards experience, updates levels, reports final statistics, and identifies a champion.
+- It uses a maximum battle-turn limit to guarantee termination.
+- It compiled successfully and completed a nine-round tournament with `NPC_5` as the demonstrated champion.
 
-## 14. Features Outside the Scope
+## 16. Development document revisions
 
-The following features will not be required:
+This document should be updated as the implementation changes.
+
+- Version 1: Initial project scope, architecture, classes, agents, and validation strategy.
+- Version 2: Revised design after inspecting the original Lab 2, Lab 3, and Lab 4 files.
+- Version 3: Implementation-based revision recording the separate Assignment 1 through 4 projects and their tested behavior.
+- Version 4: Final revision recording integration decisions, screenshots, test results, and known limitations.
+
+Meaningful document revisions should be committed separately when practical.
+
+## 17. Out-of-scope features
+
+The following features are not required:
 
 - Graphical user interface
 - Online multiplayer
@@ -390,41 +381,35 @@ The following features will not be required:
 - User accounts
 - Complex inventory systems
 - Maps or exploration
-- Multiple simultaneous battles
 - External libraries
 - Advanced CSV parsing
 
-These features may be considered only after the required quiz, RPG, inheritance, validation, and testing functionality is complete.
-
 ## References
 
-- OpenAI Codex IDE documentation: https://developers.openai.com/codex/ide/
-- C++ inheritance reference: https://en.cppreference.com/w/cpp/language/derived_class
-- C++ virtual functions reference: https://en.cppreference.com/w/cpp/language/virtual
-- C++ smart pointers reference: https://en.cppreference.com/w/cpp/memory/unique_ptr
+- OpenAI Codex IDE documentation: <https://developers.openai.com/codex/ide/>
+- C++ inheritance reference: <https://en.cppreference.com/w/cpp/language/derived_class>
+- C++ virtual functions reference: <https://en.cppreference.com/w/cpp/language/virtual>
+- C++ smart pointers reference: <https://en.cppreference.com/w/cpp/memory/unique_ptr>
 
 ## MCP and OOP
 
-Model Context Protocol (MCP) can be related to OOP because both use defined interfaces and separation of responsibilities.
+Model Context Protocol can be compared to OOP because both use defined interfaces and separation of responsibilities. An MCP client communicates with a server through a standardized interface, similar to how one class communicates with another through public methods. Different implementations can follow the same interface, which is similar to polymorphism.
 
-An MCP client communicates with an MCP server through a standardized interface, similar to how one class communicates with another through public methods. Different MCP servers can provide different implementations while following the same expected interface, which is similar to polymorphism. MCP servers can also follow the Single Responsibility Principle by providing focused tools or services instead of one system handling every responsibility.
+This project does not implement MCP because it is outside the assignment scope. The Developer, Evaluator, and Tester agents use a similar separation-of-responsibilities model.
 
-This project will not implement MCP because it is outside the scope of the assignment. However, the Developer, Evaluator, and Tester agents follow a similar principle: each agent has a separate responsibility and communicates through defined inputs and outputs.
-
-## 15. Definition of Done
+## 18. Definition of done
 
 The project is complete when:
 
-- The application builds from a clean checkout.
-- The main menu launches successfully.
-- The quiz module loads the existing question-bank data.
-- The quiz calculates and displays a score.
+- All required improved projects build from their README instructions.
+- The useful functionality from Labs 1 through 4 is preserved or meaningfully improved.
+- The quiz module loads data, accepts answers, validates input, and displays a score.
 - The RPG module completes a player-versus-enemy battle.
-- Two abstract base classes are used: `Question` and `Combatant`. Each has at least two derived classes, and virtual functions are called through base-class references or pointers.
+- The tournament module completes a multi-NPC battle sequence and reports a champion.
+- Abstract `Question` and `Combatant` designs are demonstrated where required.
 - Invalid input is handled without crashing.
-- The Developer, Evaluator, and Tester agents have each contributed.
+- The Developer, Evaluator, and Tester agents have each contributed evidence.
 - At least three major development changes are documented.
-- The development document has multiple GitHub revisions.
-- A README contains build instructions.
-- Screenshots, a GIF, or a live demonstration show the application working.
-
+- READMEs contain build instructions for the improved projects.
+- Screenshots, a GIF, or a live demonstration show the applications working.
+- Any required unified main menu is either implemented and tested or explicitly approved as outside the final scope.
